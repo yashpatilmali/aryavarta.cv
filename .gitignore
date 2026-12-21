@@ -1,0 +1,16 @@
+node_modules/
+build/
+.react-router/
+qa/
+test-results/
+playwright-report/
+
+# Local environment (holds your Web3Forms key)
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log

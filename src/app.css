@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "./fonts.generated.css";
+
+/*
+ * Design tokens. See DESIGN.md for the reasoning behind each value.
+ * Default Tailwind colours, type sizes, radii and shadows are reset so only the
+ * brand system can be used.
+ */
+@theme {
+  --color-*: initial;
+  --color-neel: #1c2b6b;
+  --color-neel-deep: #0f1a4a;
+  --color-neel-90: #33407a;
+  --color-neel-80: #495589;
+  --color-neel-60: #7780a6;
+  --color-neel-40: #a4aac4;
+  --color-neel-20: #d2d5e1;
+  --color-neel-10: #e8eaf0;
+  --color-haldi: #f2b33d;
+  --color-akash: #f5f7fc;
+  --color-slate: #48507a;
+  --color-rule: #d8ddee;
+  --color-white: #ffffff;
+
+  --font-*: initial;
+  --font-sans: "Anek Latin", "Anek Text Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anek Latin", "Anek Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-deva:
+    "Anek Devanagari Name", "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif;
+
+  /* Bringhurst's classical scale. Large sizes are fluid between 320 px and 1280 px wide. */
+  --text-*: initial;
+  --text-12: 0.75rem;
+  --text-12--line-height: 1.5;
+  --text-14: 0.875rem;
+  --text-14--line-height: 1.5;
+  --text-16: 1rem;
+  --text-16--line-height: 1.5;
+  --text-18: clamp(1.0625rem, 1.0417rem + 0.1042vw, 1.125rem);
+  --text-18--line-height: 1.6;
+  --text-21: clamp(1.1875rem, 1.1458rem + 0.2083vw, 1.3125rem);
+  --text-21--line-height: 1.5;
+  --text-24: clamp(1.3125rem, 1.25rem + 0.3125vw, 1.5rem);
+  --text-24--line-height: 1.3;
+  --text-36: clamp(1.625rem, 1.4167rem + 1.0417vw, 2.25rem);
+  --text-36--line-height: 1.15;
+  --text-48: clamp(2rem, 1.6667rem + 1.6667vw, 3rem);
+  --text-48--line-height: 1.1;
+  --text-60: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem);
+  --text-60--line-height: 1.06;
+  --text-72: clamp(2.5rem, 1.8333rem + 3.3333vw, 4.5rem);
+  --text-72--line-height: 1.04;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-lift: 0 24px 48px -16px rgb(15 26 74 / 0.35);
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --container-measure: 36rem;
+  --container-content: 75rem;
+
+  --animate-accordion-down: accordion-down 250ms var(--ease-out);
+  --animate-accordion-up: accordion-up 200ms var(--ease-in);
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --gutter: 1.25rem;
+    --header-h: 4rem;
+    --focus-ring: var(--color-neel);
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --gutter: 2rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --gutter: 2.5rem;
+      --header-h: 4.5rem;
+    }
+  }
+
+  html {
+    background-color: var(--color-akash);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-bottom: 5rem;
+  }
+
+  body {
+    font-size: var(--text-18);
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-neel);
+    font-family: var(--font-display);
+    font-stretch: 120%;
+    font-weight: 620;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-haldi);
+    color: var(--color-neel-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  [data-tone="dark"] {
+    --focus-ring: var(--color-haldi);
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+/* Layout helpers */
+@utility container-content {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: clamp(4rem, 2.6667rem + 6.6667vw, 9rem);
+}
+
+/* Expanded headline style for elements that aren't headings, like the big phone number. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+/* Underlined text link that stays readable for people who can't rely on colour. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 150ms var(--ease-out);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/*
+ * Hero signature: Motion animates these on load. People who prefer reduced motion
+ * get the final state straight away, before any script runs.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-ridge-line {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .hero-sun,
+  .hero-settle {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
